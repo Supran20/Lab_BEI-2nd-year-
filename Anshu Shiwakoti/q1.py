@@ -1,6 +1,0 @@
-x1=int(input("Enter a number x1:"))
-x2=int(input("Enter a number x2:"))
-y1=int(input("Enter a number y1:"))
-y2=int(input("Enter a number y2:"))
-print("dx=",x2-x1)
-print("dy=",y2-y1)
