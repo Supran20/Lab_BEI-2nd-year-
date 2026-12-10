@@ -1,0 +1,6 @@
+a=int(input("Type the first X value:"))
+b=int(input("Type the second X value:"))
+c=int(input("Type the first Y value:"))
+d=int(input("Type the second Y value:"))
+print("Change in X:",b-a)
+print("Change in Y:",d-c)
