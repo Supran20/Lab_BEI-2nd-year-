@@ -1,0 +1,74 @@
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+
+
+def bresenham_points(x1, y1, x2, y2):
+    dx = abs(x2 - x1)
+    dy = abs(y2 - y1)
+    sx = 1 if x1 < x2 else -1
+    sy = 1 if y1 < y2 else -1
+    err = dx - dy
+
+    x, y = x1, y1
+    points = []
+
+    while True:
+        points.append((x, y))
+        if x == x2 and y == y2:
+            break
+        e2 = 2 * err
+        if e2 > -dy:
+            err -= dy
+            x += sx
+        if e2 < dx:
+            err += dx
+            y += sy
+
+    return points
+
+
+def plot_chessboard(board_size=8, square_size=1):
+    fig, ax = plt.subplots(figsize=(7, 7))
+    total = board_size * square_size
+
+    # 1. Fill alternating squares
+    for row in range(board_size):
+        for col in range(board_size):
+            color = "#2b2b2b" if (row + col) % 2 == 1 else "#f5f5f5"
+            rect = Rectangle(
+                (col * square_size, row * square_size),
+                square_size,
+                square_size,
+                facecolor=color,
+                edgecolor="none",
+            )
+            ax.add_patch(rect)
+
+    # 2. Draw vertical and horizontal grid lines using Bresenham points
+    for i in range(board_size + 1):
+        coord = i * square_size
+
+        v_pts = bresenham_points(coord, 0, coord, total)
+        vx = [pt[0] for pt in v_pts]
+        vy = [pt[1] for pt in v_pts]
+        ax.plot(vx, vy, color="black", linewidth=1.2)
+
+        h_pts = bresenham_points(0, coord, total, coord)
+        hx = [pt[0] for pt in h_pts]
+        hy = [pt[1] for pt in h_pts]
+        ax.plot(hx, hy, color="black", linewidth=1.2)
+
+    ax.set_title("8x8 Chessboard (Bresenham Line Grid)")
+    ax.set_xlabel("X-axis")
+    ax.set_ylabel("Y-axis")
+    ax.set_xlim(0, total)
+    ax.set_ylim(0, total)
+    ax.set_xticks(range(0, total + 1, square_size))
+    ax.set_yticks(range(0, total + 1, square_size))
+    ax.set_aspect("equal")
+    plt.tight_layout()
+    plt.show()
+
+
+if __name__ == "__main__":
+    plot_chessboard(board_size=8, square_size=1)
