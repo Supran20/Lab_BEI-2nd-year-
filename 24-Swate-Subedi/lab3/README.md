@@ -144,11 +144,11 @@ p₀ = 2Δy − Δx
 
 ## Software Required
 
-C Compiler (e.g., Turbo C++ / Code::Blocks with `graphics.h` library)
+Python3
 
 ## Lab Tasks
 
-1. Write a C program to draw a line between two user-input points using Bresenham’s Line Drawing algorithm, and display each plotted point (x, y) in a table format.
+1. Write a Python program to draw a line between two user-input points using Bresenham’s Line Drawing algorithm, and display each plotted point (x, y) in a table format.
 
 ## Discussion
 
