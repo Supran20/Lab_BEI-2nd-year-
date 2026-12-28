@@ -1,0 +1,85 @@
+import turtle
+
+def plot_8_octants(t, xc, yc, x, y, scale):
+    """Plots the 8 symmetric points for a given (x, y) offset."""
+    octants = [
+        (xc + x, yc + y),  # Octant 1
+        (xc + y, yc + x),  # Octant 2
+        (xc + y, yc - x),  # Octant 3
+        (xc + x, yc - y),  # Octant 4
+        (xc - x, yc - y),  # Octant 5
+        (xc - y, yc - x),  # Octant 6
+        (xc - y, yc + x),  # Octant 7
+        (xc - x, yc + y)   # Octant 8
+    ]
+    
+    for px, py in octants:
+        t.penup()
+        t.goto(px * scale, py * scale)
+        t.dot(5, "black")
+        
+    return octants
+
+def midpoint_circle_algorithm(xc, yc, r):
+    # Step 1: Initialize starting point (0, r)
+    x = 0
+    y = r
+    
+    # Step 2: Calculate initial decision parameter
+    # Note: Using (5/4 - r) rounded to integer gives (1 - r)
+    p = 1 - r
+    
+    # Initialize Turtle Graphics
+    screen = turtle.Screen()
+    screen.title(f"Mid-Point Circle Algorithm | Center=({xc},{yc}), Radius={r}")
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    scale = 15 if r <= 20 else 4
+
+    # Table Header
+    print("\n" + "=" * 105)
+    print(f"{'k':<4} | {'p_k':<6} | {'(x_k+1, y_k+1)':<15} | {'8 Plotted Coordinates (xc ± x, yc ± y)'}")
+    print("=" * 105)
+
+    k = 0
+    # Step 3: Plot initial point (0, r) and its 7 symmetric counterparts
+    octants = plot_8_octants(t, xc, yc, x, y, scale)
+    coords_str = ", ".join([f"({px},{py})" for px, py in octants])
+    print(f"{k:<4} | {'-':<6} | ({x}, {y}){'':<9} | {coords_str}")
+
+    # Step 4: Loop while x < y
+    while x < y:
+        p_current = p
+        x += 1
+        
+        if p < 0:
+            # Midpoint is inside the circle; y remains unchanged
+            p = p + 2 * x + 1
+        else:
+            # Midpoint is on or outside the circle; y decrements
+            y -= 1
+            p = p + 2 * (x - y) + 1
+            
+        # Plot the newly calculated point across all 8 octants
+        octants = plot_8_octants(t, xc, yc, x, y, scale)
+        coords_str = ", ".join([f"({px},{py})" for px, py in octants])
+        
+        print(f"{k:<4} | {p_current:<6} | ({x}, {y}){'':<9} | {coords_str}")
+        k += 1
+
+    print("=" * 105)
+
+    # Mark center (xc, yc)
+    t.penup()
+    t.goto(xc * scale, yc * scale)
+    t.dot(6, "red")
+    screen.exitonclick()
+
+# --- Driver Code ---
+if __name__ == "__main__":
+    xc = int(input("Enter center X (xc): "))
+    yc = int(input("Enter center Y (yc): "))
+    r = int(input("Enter radius (r): "))
+    
+    midpoint_circle_algorithm(xc, yc, r)
